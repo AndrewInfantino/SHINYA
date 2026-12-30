@@ -18,6 +18,9 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="SHINYA 深夜 — Saint-Sauveur"/>
   <meta name="twitter:image" content="https://shinya.ca/shinya-share.jpg"/>
+  <link rel="canonical" href="https://shinya.ca/"/>
+  <link rel="preload" as="image" href="shinya-hero-poster.jpg"/>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "SHINYA", "url": "https://shinya.ca/", "image": "https://shinya.ca/shinya-share.jpg", "servesCuisine": ["Japanese", "Sushi"], "priceRange": "$$$", "telephone": "+1-450-235-3634", "email": "bonsoir@shinya.ca", "menu": "https://shinya.ca/menu.html", "acceptsReservations": "https://widgets.libroreserve.com/WEB/QC0178481392179541A/book", "address": {"@type": "PostalAddress", "streetAddress": "206, rue Principale", "addressLocality": "Saint-Sauveur-des-Monts", "addressRegion": "QC", "postalCode": "J0R 1R0", "addressCountry": "CA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Sunday"], "opens": "17:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "17:00", "closes": "22:00"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "SHINYA — Saint-Sauveur", "description": "Une soirée chez SHINYA, bar à sushis haut de gamme à Saint-Sauveur. An evening at SHINYA, premium sushi bar in Saint-Sauveur, Quebec.", "thumbnailUrl": "https://shinya.ca/shinya-film-poster.jpg", "contentUrl": "https://shinya.ca/shinya-film.mp4", "embedUrl": "https://shinya.ca/film.html", "uploadDate": "2026-12-30", "duration": "PT51S"}]</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
@@ -1040,6 +1043,7 @@
       #film { padding: 80px 16px 88px; }
       .film-play .ring { width: 66px; height: 66px; }
     }
+    .film-dur { font-size: 10px; letter-spacing: 0.2em; color: rgba(237,230,220,0.65); margin-top: -10px; }
   </style>
 </head>
 <body>
@@ -1073,6 +1077,7 @@
     <div class="hero-media" aria-hidden="true">
       <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="shinya-hero-poster.jpg"
              disablepictureinpicture disableremoteplayback tabindex="-1">
+        <source src="shinya-hero-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
         <source src="shinya-hero.mp4" type="video/mp4">
       </video>
     </div>
@@ -1373,6 +1378,7 @@
         <button type="button" class="film-play" id="filmPlay" aria-label="Lire la vidéo" data-label-fr="Lire la vidéo" data-label-en="Play the video">
           <span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
           <span data-fr="Regarder" data-en="Watch">Regarder</span>
+          <span class="film-dur">0:51</span>
         </button>
       </div>
       <div class="film-cta reveal">

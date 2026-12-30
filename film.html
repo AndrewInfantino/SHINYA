@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINYA — Saint-Sauveur</title>
+<meta name="description" content="Une soirée chez SHINYA, bar à sushis haut de gamme à Saint-Sauveur. An evening at SHINYA, premium sushi bar in Saint-Sauveur, Quebec.">
+<link rel="canonical" href="https://shinya.ca/film.html">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="SHINYA">
+<meta property="og:url" content="https://shinya.ca/film.html">
+<meta property="og:title" content="SHINYA — Saint-Sauveur">
+<meta property="og:description" content="Une soirée chez SHINYA · An evening at SHINYA">
+<meta property="og:image" content="https://shinya.ca/shinya-film-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:video" content="https://shinya.ca/shinya-film.mp4">
+<meta property="og:video:secure_url" content="https://shinya.ca/shinya-film.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shinya.ca/shinya-film-poster.jpg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0a0807; overflow: hidden; }
+  .player { position: relative; width: 100%; height: 100%; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0a0807; }
+  .play {
+    position: absolute; inset: 0; z-index: 2; border: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(ellipse at center, rgba(8,6,5,0.15) 0%, rgba(8,6,5,0.55) 85%);
+    color: #ede6dc; font: 500 11px/1 "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .ring {
+    width: clamp(56px, 11vw, 88px); height: clamp(56px, 11vw, 88px); border-radius: 50%;
+    display: grid; place-items: center; border: 1px solid rgba(212,176,96,0.8); background: rgba(14,10,8,0.45);
+    transition: transform .3s, background .3s, border-color .3s;
+  }
+  .play:hover .ring, .play:focus-visible .ring { transform: scale(1.06); border-color: #d0332a; background: linear-gradient(90deg, #a01f22, #d0332a); }
+  .play:focus-visible { outline: none; }
+  .ring svg { width: 40%; height: 40%; margin-left: 6%; }
+  .credit {
+    position: absolute; right: 14px; bottom: 12px; z-index: 3;
+    font: 400 10px/1 "Jost", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.28em;
+    color: rgba(237,230,220,0.75); text-decoration: none; text-transform: uppercase;
+    padding: 6px 8px; background: rgba(10,8,7,0.45);
+  }
+  .credit:hover { color: #d4b060; }
+  .playing .play, .playing .credit { display: none; }
+</style>
+</head>
+<body>
+  <div class="player" id="player">
+    <video id="v" preload="metadata" playsinline poster="https://shinya.ca/shinya-film-poster.jpg">
+      <source src="https://shinya.ca/shinya-film.mp4" type="video/mp4">
+    </video>
+    <button class="play" id="play" type="button" aria-label="Lire la vidéo / Play the video">
+      <span class="ring"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      SHINYA · 0:51
+    </button>
+    <a class="credit" href="https://shinya.ca/" target="_blank" rel="noopener">shinya.ca</a>
+  </div>
+  <script>
+    (function () {
+      var p = document.getElementById('player'), v = document.getElementById('v'), b = document.getElementById('play');
+      b.addEventListener('click', function () {
+        p.classList.add('playing'); v.controls = true;
+        var r = v.play(); if (r && r.catch) r.catch(function () { p.classList.remove('playing'); });
+      });
+      v.addEventListener('ended', function () { p.classList.remove('playing'); v.controls = false; v.load(); });
+    })();
+  </script>
+</body>
+</html>
